@@ -1,0 +1,71 @@
+@model PersonalBlog.Web.Pages.Posts.DetailsModel
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert alert-success" role="alert">@Model.StatusMessage</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+}
+
+@if (Model.Post is not null)
+{
+    <h2 class="h5">Add Comment</h2>
+    <form method="post" asp-page-handler="AddComment" class="row g-2 mb-4">
+        <input type="hidden" name="id" value="@Model.Post.Id" />
+        <div class="col-md-3">
+            <input name="author" class="form-control" placeholder="Author" />
+        </div>
+        <div class="col-md-7">
+            <input name="content" class="form-control" placeholder="Comment" />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-success">Add</button>
+        </div>
+    </form>
+
+    <h2 class="h5">Comments</h2>
+    @if (!Model.Post.Comments.Any())
+    {
+        <p class="text-muted">No comments yet.</p>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var comment in Model.Post.Comments.OrderByDescending(c => c.PostedDate))
+            {
+                <div class="card">
+                    <div class="card-body">
+                        <form method="post" asp-page-handler="UpdateComment" class="row g-2">
+                            <input type="hidden" name="id" value="@Model.Post.Id" />
+                            <input type="hidden" name="commentId" value="@comment.Id" />
+
+                            <div class="col-md-3">
+                                <input name="author" class="form-control" value="@comment.Author" />
+                            </div>
+
+                            <div class="col-md-7">
+                                <input name="content" class="form-control" value="@comment.Content" />
+                            </div>
+
+                            <div class="col-md-2 d-grid">
+                                <button type="submit" class="btn btn-outline-primary">Save</button>
+                            </div>
+                        </form>
+
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <small class="text-muted">Posted @comment.PostedDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</small>
+                            <form method="post" asp-page-handler="DeleteComment" class="m-0">
+                                <input type="hidden" name="id" value="@Model.Post.Id" />
+                                <input type="hidden" name="commentId" value="@comment.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+}

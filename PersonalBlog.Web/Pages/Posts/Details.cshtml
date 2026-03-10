@@ -1,0 +1,35 @@
+@page "{id:guid}"
+@model PersonalBlog.Web.Pages.Posts.DetailsModel
+@{
+    ViewData["Title"] = "Post Details";
+}
+
+@if (Model.Post is null)
+{
+    <div class="alert alert-warning" role="alert">Post not found.</div>
+}
+else
+{
+    <h1 class="h3 mb-3">@Model.Post.Title</h1>
+
+    <dl class="row">
+        <dt class="col-sm-2">Published</dt>
+        <dd class="col-sm-10">@Model.Post.PublishedDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</dd>
+
+        <dt class="col-sm-2">Content</dt>
+        <dd class="col-sm-10" style="white-space: pre-wrap;">@Model.Post.Content</dd>
+
+        <dt class="col-sm-2">Comments</dt>
+        <dd class="col-sm-10">@Model.Post.Comments.Count</dd>
+    </dl>
+
+    <div class="d-flex gap-2">
+        <a asp-page="Edit" asp-route-id="@Model.Post.Id" class="btn btn-primary">Edit</a>
+        <a asp-page="Delete" asp-route-id="@Model.Post.Id" class="btn btn-danger">Delete</a>
+        <a asp-page="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
+
+    <hr class="my-4" />
+
+    <partial name="_CommentsSection" model="Model" />
+}

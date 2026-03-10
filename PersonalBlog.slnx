@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="PersonalBlog.Application.Tests/PersonalBlog.Application.Tests.csproj" />
+  <Project Path="PersonalBlog.Application/PersonalBlog.Application.csproj" />
+  <Project Path="PersonalBlog.Domain/PersonalBlog.Domain.csproj" />
+  <Project Path="PersonalBlog.Infrastructure.Tests/PersonalBlog.Infrastructure.Tests.csproj" />
+  <Project Path="PersonalBlog.Infrastructure/PersonalBlog.Infrastructure.csproj" />
+  <Project Path="PersonalBlog.Web.Tests/PersonalBlog.Web.Tests.csproj" />
+  <Project Path="PersonalBlog.Web/PersonalBlog.Web.csproj" />
+</Solution>

@@ -1,0 +1,36 @@
+services:
+  personalblog.web:
+    build:
+      context: .
+      dockerfile: PersonalBlog.Web/Dockerfile
+    container_name: personalblog-web
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=personalblog-db;Port=5432;Database=personalblogdb;Username=postgres;Password=postgres
+    depends_on:
+      personalblog-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  personalblog-db:
+    image: postgres:16-alpine
+    container_name: personalblog-db
+    environment:
+      POSTGRES_DB: personalblogdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - personalblog_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d personalblogdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  personalblog_postgres_data:

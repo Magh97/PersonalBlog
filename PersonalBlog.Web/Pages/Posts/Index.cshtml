@@ -1,0 +1,48 @@
+@page
+@model PersonalBlog.Web.Pages.Posts.IndexModel
+@{
+    ViewData["Title"] = "Posts";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Posts</h1>
+    <a asp-page="Create" class="btn btn-primary">Create New Post</a>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert alert-success" role="alert">@Model.StatusMessage</div>
+}
+
+@if (!Model.Posts.Any())
+{
+    <div class="alert alert-info" role="alert">No posts found.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Published</th>
+                <th>Comments</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var post in Model.Posts)
+        {
+            <tr>
+                <td>@post.Title</td>
+                <td>@post.PublishedDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@post.Comments.Count</td>
+                <td class="text-end">
+                    <a asp-page="Details" asp-route-id="@post.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                    <a asp-page="Edit" asp-route-id="@post.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@post.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
